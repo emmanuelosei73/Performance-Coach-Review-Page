@@ -435,6 +435,24 @@
   .cv-arrow{ width:38px; height:38px; border-radius:50%; border:1px solid var(--line-strong,#3a3d3e); color:var(--ink); font:500 16px var(--ff); display:grid; place-items:center; cursor:pointer; transition:border-color .2s ease; }
   .cv-arrow:hover{ border-color:var(--olive); }
   @media (max-width:620px){ .cv-card{ padding:26px 22px 20px; border-radius:22px; } }
+  .cv-subs{ margin-top:22px; display:grid; grid-template-columns:repeat(2,1fr); gap:16px 28px; }
+  .cv-sub{ padding-top:14px; border-top:1px solid var(--line-strong,#3a3d3e); }
+  .cv-sub b{ display:block; font-size:17px; font-weight:600; letter-spacing:-.025em; }
+  .cv-sub span{ display:block; margin-top:6px; font-size:14px; line-height:1.4; color:var(--body); }
+  .row-subs{ margin-top:16px; padding-left:18px; border-left:2px solid var(--olive); display:flex; flex-direction:column; gap:14px; }
+  .row-sub-t{ display:block; font-size:18px; font-weight:600; letter-spacing:-.025em; }
+  .row-sub-d{ display:block; margin-top:3px; font-size:15px; color:var(--body); }
+  @media (max-width:620px){ .cv-subs{ grid-template-columns:1fr; gap:14px 0; } .cv-sub{ padding-top:12px; } }
+  /* core values: two values, so one clean view (no swipe, no toggle) */
+  #view-values .cv-bar, #view-values .cv-board{ display:none !important; }
+  #view-values #valuesList{ display:block !important; }
+  #valuesList .row-title{ font-size:clamp(26px,4.4vw,36px); letter-spacing:-.04em; }
+  #valuesList .row-desc{ font-size:clamp(17px,2.4vw,20px); }
+  #valuesList .row-item{ padding-top:30px; padding-bottom:30px; }
+  #valuesList .row-subs{ margin-top:26px; padding-left:0; border-left:0; display:grid; grid-template-columns:repeat(2,1fr); gap:20px 32px; }
+  #valuesList .row-sub{ padding-top:14px; border-top:2px solid var(--olive); }
+  #valuesList .row-sub-t{ font-size:19px; }
+  @media (max-width:620px){ #valuesList .row-subs{ grid-template-columns:1fr; gap:18px; } }
 
   .dossier{ position:fixed; inset:0; z-index:80; display:grid; place-items:center; padding:20px; background:rgba(6,9,11,.74); opacity:0; pointer-events:none; transition:opacity .25s ease; }
   .dossier.open{ opacity:1; pointer-events:auto; }
@@ -1276,15 +1294,18 @@
   // TO ADD A VALUE: add a new line to this list. Title first, then one short line.
   const coreValues = [
     { title: "Family", text: "The reason behind the work." },
-    { title: "Brothers in Arms", text: "Small team. Shared purpose." },
-    { title: "Discipline", text: "Build the mind. The body follows." },
-    { title: "Standards", text: "Do it properly, every time." },
-    { title: "Patience", text: "Real progress is slow and earned. No shortcuts." }
+    { title: "Soldier Mentality", text: "How I show up, every day.", sub: [
+      { title: "Discipline", text: "Build the mind. The body follows." },
+      { title: "Standards", text: "Do it properly, every time." },
+      { title: "Patience", text: "Real progress is slow and earned. No shortcuts." },
+      { title: "Brothers in Arms", text: "Small team. Shared purpose." }
+    ] }
   ];
   document.getElementById("valuesList").innerHTML = coreValues.map((v,i) => `
     <div class="row-item">
       <div class="row-top"><span class="row-title">${esc(v.title)}</span><span class="row-meta">${String(i+1).padStart(2,"0")}</span></div>
       <p class="row-desc">${esc(v.text)}</p>
+      ${v.sub ? `<div class="row-subs">${v.sub.map(s => `<div class="row-sub"><span class="row-sub-t">${esc(s.title)}</span><span class="row-sub-d">${esc(s.text)}</span></div>`).join("")}</div>` : ""}
     </div>`).join("");
 
   (function(){
@@ -1296,6 +1317,7 @@
         <div class="cv-num">${pad(i+1)} / ${pad(n)}</div>
         <div class="cv-title">${esc(v.title)}</div>
         <p class="cv-text">${esc(v.text)}</p>
+        ${v.sub ? `<div class="cv-subs">${v.sub.map(s => `<div class="cv-sub"><b>${esc(s.title)}</b><span>${esc(s.text)}</span></div>`).join("")}</div>` : ""}
         <div class="cv-next">${i < n-1 ? "Tap for next \u2192" : "Tap to start again"}</div>
       </article></div>`).join("");
     dots.innerHTML = coreValues.map((v,i) => `<button aria-label="Go to ${esc(v.title)}"></button>`).join("");
